@@ -13,22 +13,40 @@ const works=[
 ['sleep','星眠舱',1,'科幻室内','舷窗外是行星，舱内的灯带、休眠床和水母缸围合出一个小尺度的生活空间。','室内氛围'],
 ['kit','医疗箱与弹药箱',3,'科幻道具','通过提手、护角、箱体比例和识别色区分两种用途。人物剪影用于对照携带尺度。','道具设定']
 ].map(([id,title,cat,tag,desc,cap,...s])=>({id,title,cat,tag,desc,pics:[[id,cap],...s.map(x=>x.split(/ (.*)/).slice(0,2))]}))
-const buildings=[["hearth","主城大熔炉","Central Furnace","供暖","把发亮的圆形炉膛置于主轴，两侧塔楼和宽阶向它收拢，让玩家从雪地里一眼认出聚落的供热中心。",["主视图","正立面","侧立面","背立面","俯视图"]],["mammoth","猛犸猎人小屋","Mammoth Hunter’s Lodge","狩猎","一对象牙向外弯出入口，头骨与厚毛皮压住屋顶轮廓，让狩猎战利品直接成为建筑的一部分。",["主视图","背面全景","正立面","右立面","左立面","背立面","俯视图"]],["greenhouse","极地供暖温室","Heated Greenhouse","种植","玻璃穹顶把暖灯下的绿叶展露在雪地上，即使从高处俯看，也能辨认出聚落里种植食物的地方。",["主视图","温室作物","穹顶积雪","背面全景"]],["drill","冰层钻探站","Ice Drilling Station","采掘","用橙红色钻机环抱蓝色冰井，把机械的尺度和开采的深度集中在一个圆形轮廓里。",["主视图","正立面","侧立面","背立面","俯视图"]],["clinic","医疗站","Medical Station","医疗","把红十字放在高出门廊的山墙上，再用暖窗照亮入口，让雪夜里赶来的居民从远处就能找到救治点。",["主视图","背面全景","入口门廊","供暖设备","屋顶细节","正立面","右立面"]],["sawmill","蒸汽锯木厂","Steam Sawmill","木材","让巨型圆锯露出木棚正面，原木和切好的板材分置两端，顺着黄色机架就能读出木料的加工顺序。",["主视图","正立面","侧立面","背立面","俯视图"]],["boiler","燃煤锅炉房","Coal-Fired Boiler House","供热","从露天煤箱到橙红炉口，斜向输送带串起燃料的去向，矮棚上的积雪又衬出炉火的温度。",["主视图","背面全景"]],["residence","雪境公寓","Arctic Residences","居住","用高低错落的坡屋顶区分住户，让亮起的窗格和共享门廊在厚雪之间勾出归家的路线。",["主视图","入口门廊","积雪屋檐","背面全景"]]]
+const buildings=[
+  ["hearth","主城大熔炉","Central Furnace","供暖","我把圆形炉膛抬到宽阶上方，让它在俯视地图里也能露出一圈火光。两侧的塔楼逐级降低，把视线引回聚落的热源。",["=0 成品主视图","=concept 概念草稿","=1 正立面","=2 侧立面","=3 背立面","=4 俯视图"]],
+  ["mammoth","猛犸猎人营地","Mammoth Hunters’ Camp","狩猎","我用一对向外弯的象牙框住入口，把鹿角、篝火和晾肉架沿着屋檐排开。顺着这段路看过去，能想象猎人归来后怎样生火、分肉、储备过冬的食物。",["0 成品主视图","1 概念草稿","2 猛犸头骨与象牙","3 鹿角门饰","4 营地篝火","5 晾肉架","6 四种肉块","7 储肉侧廊","8 地图视角"]],
+  ["greenhouse","极地供暖温室","Heated Greenhouse","种植","雪压住穹顶上半部，靠近地面的玻璃仍能透出暖光和叶片的绿色。我把锅炉留在外墙，让人顺着铜管就能看懂这片菜园怎样熬过寒冬。",["0 成品主视图","1 概念草稿","2 玻璃穹顶","3 六种作物","4 室内种植床","5 供暖锅炉","6 温室入口","7 穹顶积雪","8 地图视角"]],
+  ["drill","极地冰层钻机","Ice Drilling Station","采掘","我让橙红色机架跨过冰井，在中间留出一道缺口。透过缺口能直接看到蓝色冰层和向下延伸的井壁，围栏与步道则给了这台重型机械一个尺度参照。",["=0 成品主视图","=concept 概念草稿","5 高位俯视","=1 正立面","=2 侧立面","=3 背立面","=4 顶视图"]],
+  ["clinic","北境医疗站","Medical Station","医疗","在雪地里找医疗站，最先看见的应该是高处的红十字。走近之后，门廊灯、急救箱和成排的氧气瓶把人引向入口，陡峭的屋顶也给积雪留出了滑落的坡度。",["0 成品主视图","1 概念草稿","2 急救入口","3 地图视角","=3 供暖设备 · 前期","=4 屋顶细节 · 前期","=1 背面全景 · 前期"]],
+  ["sawmill","雪地蒸汽锯木厂","Steam Sawmill","木材","我把圆锯推到木棚最前面，让锯齿高出原木堆。原木沿黄色机架送进锯口，成材在另一侧码齐。即使缩到地图大小，也能从这一横一圆认出锯木厂。",["0 成品主视图","=concept 概念草稿","1 圆锯与送料架","2 侧立面","=3 背立面 · 前期","=4 俯视图 · 前期"]],
+  ["boiler","煤炭锅炉厂","Coal-Fired Boiler House","供热","我把煤箱、斜向输送带和炉口排在同一侧，让视线跟着煤走。厚雪盖住炉身，炉门边缘仍透出一圈橙光，背面的圆形检修盖则交代了设备怎样维护。",["0 成品主视图","=concept 概念草稿","1 背部检修门"]],
+  ["residence","雪境公寓","Arctic Residences","居住","我把多户住宅拆成高低错落的坡屋顶，用同一座门廊把它们连起来。窗后的家具、灯光和屋檐下的积雪，让人从街上就能感到每一户的生活。",["0 成品主视图","=concept 概念草稿","1 侧前视角","2 正立面","=1 入口门廊 · 前期","=2 积雪屋檐 · 前期","=3 背面全景 · 前期"]],
+  ["icegate","冰雪城门","Fortified Gate","防御","我先用两辆履带车并排通过的宽度确定门洞，再让哨塔和红色垂旗夹住这条通道。积雪在墙脚堆得最厚，门口露出的车辙把视线带进城里。",["0 成品主视图","1 概念草稿","2 净空门洞","3 城内侧","4 防线俯视"]],
+  ["bathhouse","北境蒸汽浴场","Steam Bathhouse","沐浴","我用圆形浴室和低矮的木廊围出一处避风的入口。远看，屋顶升起的白汽标出了热水的位置。走到门前，压力表和外露管线让浴场的运作有迹可循。",["0 成品主视图","1 概念草稿","2 入浴门厅","3 木廊与暖窗","4 地图视角"]],
+  ["workshop","雪地车维修厂","Snowcat Workshop","维修","我把车头留在敞开的工位里，让红色车身从檐下探出来。吊钩下的发动机、成排的履带板和工位旁的工具，定格了维修工作进行到一半的时刻。",["0 成品主视图","1 概念草稿","2 履带车与铲斗","3 吊装发动机","4 地图视角"]],
+  ["cookhouse","北境公共食堂","Community Cookhouse","餐饮","我想让人先看见灯下的一碗热汤。供餐口压在低檐下，切开的面包和刚盛好的炖汤放在台沿。另一侧的锅炉露出炭火，交代这顿饭的热量从哪儿来。",["0 成品主视图","1 概念草稿","2 供餐窗口","3 面包与炖汤","4 炉火与仪表","5 地图视角"]],
+  ["warehouse","北境物资仓库","Supply Warehouse","仓储","我用半开的滑门露出仓内货架，让木箱、捆扎好的货包和山墙上的吊钩连成一条装卸路线。侧面值班室亮着一排窗，给厚重的仓体添了一点人的尺度。",["0 成品主视图","1 概念草稿","2 装卸台与货架","3 山墙吊具","4 值班室与侧廊","5 地图视角"]],
+  ["cabin","低层木屋住宅","Timber Cottage","居住","我把柴垛塞进架高的前廊下，让住户下雪时也能取到干柴。侧墙的暖炉接着外露管线，窗前还留了几盆绿植。和公寓相比，这里讲的是一户人家怎样过冬。",["0 成品主视图","1 概念草稿","2 前廊与柴垛","3 暖炉与凸窗","4 木瓦与老虎窗","5 地图视角"]]
+]
 const arctic=buildings.map(([id,title,en,tag,desc,views])=>({
- id,title,en,tag,desc,cat:4,pics:views.map((name,k)=>['slg/'+id+'-'+k,name])
+ id,title,en,tag,desc,cat:4,pics:views.map(view=>{
+   const [key,name]=view.split(/ (.*)/)
+   const file=key.startsWith('=')?id+'-'+key.slice(1):'edition14/'+id+'-'+key
+   return ['slg/'+file,name]
+ })
 }))
-for(const building of arctic){
- if(building.id==='clinic')continue
- building.pics[0][1]='成品主视图'
- building.pics.splice(1,0,['slg/'+building.id+'-concept','概念草稿'])
-}
-const arcticIntro='参考《无尽冬日》的冰雪聚落风格，以屋顶轮廓、机械结构和暖光区分八栋建筑的用途。'
+const arcticIntro='大雪盖白了屋顶，玩家还能从高处认出每栋建筑吗？参考《无尽冬日》的冰雪聚落，我让圆锯、玻璃穹顶和成对的哨塔露出雪线，再把暖光留给人会停下来的地方。拉近镜头，城门下的车辙、食堂切开的面包和木屋廊下的干柴，串起了这里的一天。'
+const arcticStats=arctic.reduce((s,w)=>{
+ for(const [,name] of w.pics) name==='概念草稿'?s.concepts++:s.renders++
+ return s
+},{concepts:0,renders:0})
 function arcticGallery(only){
  const section=only?'':'<a href="#slg" class="arctic-label"><small>ARCTIC SETTLEMENT</small><h2>极寒聚落</h2></a>'
  return '<section class="arctic" aria-label="极寒聚落建筑系列">'+section+
- '<div class="collection-note"><p>'+arcticIntro+'</p><span>个人设计　/　8 栋建筑　/　39 张渲染图　/　7 张概念草稿</span></div>'+
+ '<div class="collection-note"><div><h3>创作理念</h3><p>'+arcticIntro+'</p></div><span class="series-count"><b>'+arctic.length+' 栋建筑</b><b>'+arcticStats.renders+' 张渲染图</b><b>'+arcticStats.concepts+' 张概念草稿</b></span></div>'+
  '<div class="bluehour">'+arctic.map(w=>
- '<a class="snow-work" href="#p/'+w.id+'"><figure><img width="900" height="900" loading="lazy" src="'+img(w.pics[0][0]+'-sm')+'" alt="'+w.title+'主视图"></figure>'+
+ '<a class="snow-work '+w.id+'" href="#p/'+w.id+'"><figure><img width="900" height="900" loading="lazy" src="'+img(w.pics[0][0]+'-sm')+'" alt="'+w.title+'主视图"></figure>'+
  '<div class="row"><h3>'+w.title+'</h3><span>'+w.tag+'</span></div><div class="en" lang="en">'+w.en+'</div></a>').join('')+'</div></section>'
 }
 function arcticDetail(w){
@@ -41,16 +59,16 @@ function arcticDetail(w){
  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8M10 6v8"/></svg></button>
  <div class="notes">
  <small>SLG　/　${w.tag}</small><h1>${w.title}</h1><div class="en" lang="en">${w.en}</div>
- <p>${w.desc}</p>
+ <h2 class="intent">设计思路</h2><p>${w.desc}</p>
  <div class="view-name" aria-live="polite"></div>
- <div class="angles" role="group" aria-label="切换作品视图">${w.pics.map(([src,name],i)=>`<button aria-label="${name}" title="${name}"><img alt="" src="${img(src+'-sm')}">${name==='概念草稿'?'<span>概念草稿</span>':name==='成品主视图'?'<span>渲染成品</span>':''}</button>`).join('')}</div>
+ <div class="angles ${w.pics.length>8?'many':''}" role="group" aria-label="切换作品视图">${w.pics.map(([src,name],i)=>`<button aria-label="${name}" title="${name}"><img alt="" src="${img(src+'-sm')}">${name==='概念草稿'?'<span>概念草稿</span>':name==='成品主视图'?'<span>渲染成品</span>':''}</button>`).join('')}</div>
  </div></div></article>`
  let current=0
  const opts=all('.angles button'),hero=$('.subject'),photo=$('.subject img')
  function show(i){
   current=(i+w.pics.length)%w.pics.length
   const [file,name]=w.pics[current]
-  photo.src=img(file);photo.alt=w.title+' · '+name
+  hero.classList.toggle("map-light",name==="地图视角");photo.src=img(file);photo.alt=w.title+' · '+name
   hero.setAttribute('aria-label','放大'+photo.alt)
   $('.view-name').textContent=name+'　'+(current+1)+' / '+w.pics.length
   opts.forEach((b,j)=>b.setAttribute('aria-pressed',j===current))
@@ -123,7 +141,7 @@ $('#contact').onclick=()=>{menu(false);$('#write').showModal()}
 all('dialog').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})})
 function zoom(i){
  let list=project.id==='star'?[1,2,0,3].map(k=>project.pics[k]):project.pics;slide=(i+list.length)%list.length;const p=list[slide],o=$('#zoom img')
- o.src=img(p[0]);o.alt=p[1];o.className='';$('#zoom span').textContent=p[1];$('#prev').hidden=$('#next').hidden=list.length===1
+ o.src=img(p[0]);o.alt=p[1];o.className='';o.parentNode.classList.toggle('map-light',p[1]==='地图视角');$('#zoom span').textContent=p[1];$('#prev').hidden=$('#next').hidden=list.length===1
  if(!$('#zoom').open)$('#zoom').showModal()
 }
 $('#zoom img').onclick=e=>{const o=e.target,r=o.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(o.classList.toggle('big'))o.parentNode.scrollTo(o.offsetWidth*x-innerWidth/2,o.offsetHeight*y-innerHeight/2)}
